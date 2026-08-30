@@ -9,6 +9,9 @@
 #include <sys/syscall.h>
 #include <sys/timex.h>
 #include <time.h>
+#if !defined(__NR_clock_adjtime) && defined(__NR_adjtimex)
+#include <unistd.h>
+#endif
 
 int adjtimex(struct timex *buf)
 {
